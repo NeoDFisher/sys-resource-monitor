@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "resource-monitor"
+version = "1.0.0"
+description = "Monitor CPU and memory usage with alerts, live dashboard, and CSV export"
+requires-python = ">=3.11"
+dependencies = [
+    "psutil>=5.9",
+]
+
+[project.scripts]
+resource-monitor = "resource_monitor.cli.main:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["resource_monitor*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
